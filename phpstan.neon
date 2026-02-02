@@ -1,0 +1,42 @@
+includes:
+    - ./vendor/larastan/larastan/extension.neon
+
+parameters:
+    paths:
+        - app
+
+    level: 5
+
+    ignoreErrors:
+        - '#Call to an undefined method [a-zA-Z0-9\\_]+::make\(\)#'
+        - '#Call to an undefined static method Filament\\Forms\\Form::make\(\)#'
+        - '#Call to an undefined static method Filament\\Tables\\Table::make\(\)#'
+        - '#Call to an undefined method Livewire\\Livewire::test\(\)#'
+        - '#Call to an undefined method Illuminate\\Database\\Eloquent\\Builder::#'
+        - '#Call to an undefined method Illuminate\\Database\\Query\\Builder::#'
+        - '#Call to an undefined method [a-zA-Z0-9\\_]+Factory::definition\(\)#'
+        - '#Call to an undefined method Illuminate\\Contracts\\Auth\\Guard::#'
+
+    excludePaths:
+        - app/Console/Kernel.php
+        - app/Exceptions/Handler.php
+        - app/Providers/*ServiceProvider.php
+        - bootstrap/*
+        - config/*
+        - database/*
+        - public/*
+        - resources/*
+        - routes/*
+        - storage/*
+        - tests/*
+        - vendor/*
+
+    checkMissingIterableValueType: false
+    reportUnmatchedIgnoredErrors: false
+
+    universalObjectCratesClasses:
+        - Illuminate\Http\Request
+        - Illuminate\Support\Fluent
+        - Illuminate\Database\Eloquent\Model
+
+    treatPhpDocTypesAsCertain: false
